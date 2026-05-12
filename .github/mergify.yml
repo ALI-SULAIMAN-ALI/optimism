@@ -9,21 +9,20 @@ queue_rules:
   - name: lowpriority
     queue_conditions:
       - author=dependabot[bot]
-
 pull_request_rules:
   - name: Automatic merge on approval
     conditions:
       - and:
-        - "#review-threads-unresolved=0"
-        - "#approved-reviews-by>=1"
-        - "#changes-requested-reviews-by=0"
-        - "label!=do-not-merge"
-        - "label!=multiple-reviewers"
-        - "label!=mergify-ignore"
-        - "label!=M-do-not-merge"
-        - "label!=M-multiple-reviewers"
-        - "label!=M-mergify-ignore"
-        - "base=develop"
+          - "#review-threads-unresolved=0"
+          - "#approved-reviews-by>=1"
+          - "#changes-requested-reviews-by=0"
+          - "label!=do-not-merge"
+          - "label!=multiple-reviewers"
+          - "label!=mergify-ignore"
+          - "label!=M-do-not-merge"
+          - "label!=M-multiple-reviewers"
+          - "label!=M-mergify-ignore"
+          - "base=develop"
     actions:
       queue:
         name: default
@@ -34,8 +33,8 @@ pull_request_rules:
       - "queue-position >= 0"
     actions:
       comment:
-          message: |
-            This PR has been added to the merge queue, and will be merged soon.
+        message: |
+          This PR has been added to the merge queue, and will be merged soon.
       label:
         add:
           - S-on-merge-train
@@ -64,14 +63,14 @@ pull_request_rules:
           - S-conflict
   - name: Notify author when added to merge queue
     conditions:
-      - "check-pending=Queue: Embarked in merge train"
+      - "check-pending=Queue: Embarked in merge queue"
     actions:
       comment:
         message: |
           This PR is next in line to be merged, and will be merged as soon as checks pass.
   - name: Notify author on queue failure
     conditions:
-      - 'check-failure=Queue: Embarked in merge train'
+      - 'check-failure=Queue: Embarked in merge queue'
     actions:
       comment:
         message: >
